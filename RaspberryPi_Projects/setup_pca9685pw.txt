@@ -1,0 +1,83 @@
+To set up a PCA9685 on a Raspberry Pi, first enable I2C in the Pi's configuration. 
+Then, wire the boards by connecting the PCA9685's VCC to the Pi's 3.3V pin, GND to a GND pin, 
+SDA to GPIO2 (pin 3), and SCL to GPIO3 (pin 5). Finally, connect an external 5-6V power supply 
+to the PCA9685's V+ and GND pins, ensuring a common ground with the Pi. 
+
+1. Hardware Connections
+Safety First: Shut down and unplug your Raspberry Pi before making any connections.
+Connect the PCA9685 to the Raspberry Pi using the following I2C pins:
+SDA: PCA9685 SDA to Raspberry Pi SDA (GPIO 2).
+SCL: PCA9685 SCL to Raspberry Pi SCL (GPIO 3).
+VCC: PCA9685 VCC to Raspberry Pi 3.3V pin (not 5V).
+GND: PCA9685 GND to Raspberry Pi GND.
+Connect Servo Power: Connect a separate, external power supply (e.g., a 5V, 2A or 4A adapter) to the V+ terminal on the PCA9685 board. 
+Connect servos to the servo channels on the board, ensuring the correct ground and signal wires are used. 
+
+2. Software Setup
+Enable I2C:
+Open the terminal on your Raspberry Pi.
+Run 
+
+	sudo raspi-config 
+	
+and 
+
+	--> Interface Options 
+	--> I2C.
+	--> Enable the I2C interface.
+
+Install Tools and Libraries:
+Install I2C tools to check the connection:
+
+	sudo apt-get install i2c-tools
+	
+Install the necessary Python modules:
+	
+	sudo apt-get install python3-smbus
+	pip3 install adafruit-servokit
+or	
+	pip3 install adafruit-circuitpython-servokit
+	
+
+Verify Connection:
+Run the following command to detect the device on the I2C bus. You should see an address, typically 0x40:
+	
+	sudo i2cdetect -y
+	
+
+3. Control Servos with Python 
+Create a Python script to control your servos. Here is a basic example using the adafruit-servokit library:
+python
+from time import sleep
+from adafruit_servokit import ServoKit
+
+# Initialize the ServoKit library with the number of channels on your board
+# Use 16 for a standard PCA9685
+kit = ServoKit(channels=16)
+
+# Example: Set servo on channel 0 to 90 degrees
+kit.servo[0].angle = 90
+sleep(1)
+
+# Example: Set servo on channel 0 to 0 degrees
+kit.servo[0].angle = 0
+sleep(1)
+
+# Example: Set servo on channel 0 to 180 degrees
+kit.servo[0].angle = 180
+sleep(1)
+
+
+# error: for sudo pip3 install adafruit-circuitpython-servokit I get error: externally-managed-environment
+
+The error “externally-managed-environment” happens because recent versions of Ubuntu, Raspberry Pi OS, Debian, etc. no longer allow pip install into the system Python when using sudo.
+This is a normal protection added by PEP 668.
+ 
+✅ 3. Install Adafruit Blinka (required for CircuitPython libraries)
+
+This one must be installed system-wide, so you override PEP 668 safely:
+
+	sudo pip3 install --break-system-packages adafruit-blinka
+	
+✅ 4. Install the ServoKit library
+sudo pip3 install --break-system-packages adafruit-circuitpython-servokit

@@ -1,0 +1,9 @@
+"use strict";loaded_g_0(function(_){var window=this;
+_.m("wMmv4c");
+var n9a=function(a){var b=document.getElementById("video-viewer-template-holder");b||(b=document.createElement("div"),b.id="video-viewer-template-holder",document.body.appendChild(b));const c=document.createElement("div");b.appendChild(c);c.setAttribute("data-async-fc",a);c.setAttribute("data-async-ons","4957");c.setAttribute("data-async-fcv","3");c.id=`fc${_.DB()}`;return c},o9a=_.Tw("gfNXHe"),p9a=[["Kl",_.rn(_.AE)()],"ariaLabel"],qF=class extends _.T{static F(){return{L:{Nc:o9a}}}constructor(a){super(a.G);
+this.response=a}l(){const a=this.j().Kl,b=this.response.L.Nc,c=this.j().ariaLabel,d=_.u(a,1),e=_.$n(a,2),f=a.getUrl(),g=_.Zn(a,4),h=_.Zn(a,5),l=_.Ep(_.Bt),q=_.su(this,0,"div",!1),r=_.Ep(_.wq),t=n9a(d);let v=!1,x=!1;const [z,F]=_.H(!1,void 0,"nPHeVe");_.Q(this,"Ef6tbc",z);const M=()=>{g&&h?z()?(l.then(O=>{_.yt(O.j(),q.value,1).log(!0)}),_.Ln(t,"JP8eqe",{videoStartTimeInSeconds:e/1E3,triggerEl:q.value})):_.mu(window,f,"_blank"):_.mu(window,f,"_blank")};_.Q(this,"tMxHke",M);const K=_.Z7a(()=>_.p(function*(){try{yield(yield(yield r).fetch(t)).render(),
+F(!0)}catch(O){}finally{x=!0,v&&M()}c&&q.value.setAttribute("aria-label",c)}));_.R(this,"T2P31d",O=>_.p(function*(){if(_.X7a)_.mu(window,_.Qm(f),"_blank"),O.stopPropagation();else try{K(),b&&b(),x?M():v=!0}catch(L){}}));this.D()}j(){return super.j()}B(){return p9a}C(){throw Error("Ne");}};qF.prototype.$wa$TKxcbd=function(){return this.C};qF.prototype.$wa$p2ggSe=function(){return this.B};qF.prototype.$wa$QyQmSc=function(){return this.j};qF.prototype.$wa$kXCA5e=function(){return this.l};
+_.P(_.n("wMmv4c",[_.Y]),qF);
+_.E();
+});
+// Google Inc.

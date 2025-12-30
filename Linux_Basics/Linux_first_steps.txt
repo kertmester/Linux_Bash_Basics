@@ -8,7 +8,10 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added '192.168.0.101' (ED25519) to the list of known hosts.
 vuvupaty@192.168.0.101's password:
 Linux raspberrypi 6.12.47+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.12.47-1+rpt1 (2025-09-16) aarch64
-vuvupaty@raspberrypi:~ $ exit
+
+	vuvupaty@raspberrypi:~ $ exit
+	sudo shutdown -h
+
 logout
 vuvupaty@raspberrypi:~ $ ip a
 vuvupaty@raspberrypi:~ $ pwd
@@ -138,3 +141,14 @@ vuvupaty@raspberrypi:~ $ cd tmp
 
 sudo apt install raspberrypi-ui-mods
 sudo reboot
+
+
+netstat -ano
+scp C:\Iv\Python_projects\touch_app.py vuvu@192.168.0.33:/home/vuvu/python_projects/
+taskkill/PID 3708 /F
+
+input/output error
+
+# Disable command queueing
+dtparam=sd_cqe=0
+Save modified buffer?
